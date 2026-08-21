@@ -166,17 +166,6 @@ ai-document-assistant/
 NVIDIA_API_KEY=nvapi-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-## 📚 Database Schema
-
-### Users
-```sql
-CREATE TABLE users (
-  id INTEGER PRIMARY KEY,
-  email VARCHAR UNIQUE NOT NULL,
-  password VARCHAR NOT NULL
-);
-```
-
 ### Documents
 ```sql
 CREATE TABLE documents (
