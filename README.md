@@ -1,6 +1,9 @@
 # 🤖 AI Document Assistant
 
 PDF belgelerine AI ile sorular sorabildiğin ve cevapları belge içeriğinden alan akıllı asistan. **RAG (Retrieval-Augmented Generation)** mimarisiyle çalışır: belge önce parçalanır (chunking), her parça embedding'e çevrilir, soru geldiğinde en alakalı parçalar similarity search ile bulunur ve NVIDIA'nın barındırdığı LLM'e context olarak verilerek belgeye dayalı, halüsinasyonu düşük cevaplar üretilir.
+<img width="909" height="464" alt="image" src="https://github.com/user-attachments/assets/8dc0a360-cb2f-477d-a2ac-806e3b669653" />
+<img width="876" height="452" alt="image" src="https://github.com/user-attachments/assets/63763211-01ff-419b-a120-b1e53691fb23" />
+
 
 ![Status](https://img.shields.io/badge/Status-MVP-green)
 ![Python](https://img.shields.io/badge/Python-3.12+-blue)
@@ -151,31 +154,6 @@ ai-document-assistant/
     │       └── AskQuestion.jsx     # soru-cevap + kaynak chunk kartları
     └── vite.config.js
 ```
-
-## 🔑 Environment Variables
-
-### Documents
-```sql
-CREATE TABLE documents (
-  id INTEGER PRIMARY KEY,
-  user_id INTEGER REFERENCES users(id),
-  filename VARCHAR NOT NULL,
-  file_path VARCHAR NOT NULL,
-  created_at DATETIME
-);
-```
-
-### Document Chunks
-```sql
-CREATE TABLE document_chunks (
-  id INTEGER PRIMARY KEY,
-  document_id INTEGER REFERENCES documents(id),
-  content TEXT NOT NULL,
-  chunk_index INTEGER NOT NULL,
-  embedding TEXT   -- JSON olarak saklanan vektör
-);
-```
-
 
 ## 📈 Roadmap
 
