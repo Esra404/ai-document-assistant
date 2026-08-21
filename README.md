@@ -109,13 +109,6 @@ npm run dev
 
 ## 🔌 API Endpoints
 
-### Authentication (`/auth`)
-```
-POST /auth/register      { "email": "...", "password": "..." }
-POST /auth/login         { "email": "...", "password": "..." } → { access_token }
-GET  /auth/me            (Bearer token gerekli)
-```
-
 ### Documents (`/documents`)
 ```
 POST   /documents/upload           (multipart/form-data, file)
@@ -161,11 +154,6 @@ ai-document-assistant/
 
 ## 🔑 Environment Variables
 
-### Backend (`.env`)
-```env
-NVIDIA_API_KEY=nvapi-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
-```
-
 ### Documents
 ```sql
 CREATE TABLE documents (
@@ -188,24 +176,6 @@ CREATE TABLE document_chunks (
 );
 ```
 
-## 🐛 Troubleshooting
-
-### Backend'e ulaşılamıyor
-```bash
-curl http://127.0.0.1:8000/
-```
-Yanıt yoksa `uvicorn` sürecinin çalıştığından ve `.venv` içinden başlatıldığından emin ol.
-
-### CORS Hatası
-`app/main.py` içindeki `CORSMiddleware` ayarını kontrol et; `allow_origin_regex` her `localhost` portuna izin verir.
-
-### PDF Upload Hatası
-- `uploads/` klasörünün var olduğunu kontrol et
-- Dosyanın gerçekten `application/pdf` MIME tipinde olduğunu kontrol et
-
-### AI Cevap Vermiyor / Timeout
-- `NVIDIA_API_KEY`'in `.env`'de doğru tanımlı olduğunu kontrol et
-- NVIDIA tarafındaki model fonksiyonu geçici olarak "DEGRADED" olabilir; `ai_service.py`'de farklı bir model id'si deneyerek doğrulanabilir
 
 ## 📈 Roadmap
 
@@ -215,9 +185,6 @@ Yanıt yoksa `uvicorn` sürecinin çalıştığından ve `.venv` içinden başla
 - [ ] Taranmış (scanned) PDF'ler için OCR
 - [ ] Streaming cevaplar
 
-## 📝 License
-
-MIT License
 
 ## 👤 Author
 
